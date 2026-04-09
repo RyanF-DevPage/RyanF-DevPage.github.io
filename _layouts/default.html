@@ -1,42 +1,79 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ site.lang | default: 'en-US' }}">
   <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    {% include head-custom.html %}
-
-{% seo %}
+    <title>{{ site.title | default: site.github.repository_name }}</title>
+    <meta name="description" content="{{ site.description | default: site.github.project_tagline }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+    {% seo %}
   </head>
 
   <body>
-
-    <header>
-      <div class="container">
-        <a id="a-title" href="{{ '/' | relative_url }}">
-          <h1>{{ site.title | default: site.github.repository_name }}</h1>
-        </a>
-        <h2>{{ site.description | default: site.github.project_tagline }}</h2>
-        <p style="margin-top: 10px;">
-          <a href="mailto:{{ site.email }}">Email</a> |
-          <a href="{{ site.linkedin }}">LinkedIn</a> |
-          <a href="{{ site.itch }}">Itch.io</a> |
-          <a href="{{ site.github }}">GitHub</a>
-        </p>
-        <section id="downloads">
-          {% if site.show_downloads %}
-            <a href="{{ site.github.zip_url }}" class="btn">Download as .zip</a>
-            <a href="{{ site.github.tar_url }}" class="btn">Download as .tar.gz</a>
-          {% endif %}
-        </section>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="{{ '/' | relative_url }}" class="nav-logo">RF<span class="logo-dot">.</span></a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="mailto:{{ site.email }}">Email</a>
+          <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="{{ site.itch }}" target="_blank" rel="noopener">Itch.io</a>
+          <a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-    </header>
+    </nav>
 
-    <div class="container">
-      <section id="main_content">
-        {{ content }}
-      </section>
-    </div>
+    <main>
+      {{ content }}
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <p class="footer-brand">Ryan Fang <span class="footer-sep">&mdash;</span> Game Developer</p>
+          <div class="footer-links">
+            <a href="mailto:{{ site.email }}">Email</a>
+            <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="{{ site.itch }}" target="_blank" rel="noopener">Itch.io</a>
+            <a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile nav toggle
+      const toggle = document.querySelector('.nav-toggle');
+      const links = document.querySelector('.nav-links');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          links.classList.toggle('open');
+          toggle.classList.toggle('active');
+        });
+      }
+
+      // Scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+      // Nav background on scroll
+      const nav = document.querySelector('.nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      });
+    </script>
   </body>
 </html>
