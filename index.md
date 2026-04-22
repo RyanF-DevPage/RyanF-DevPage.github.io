@@ -13,7 +13,7 @@ layout: default
     </p>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="mailto:ryanfang@foxmail.com" class="btn btn-outline">Get in Touch</a>
+      <a href="mailto:{{ site.email }}" class="btn btn-outline">Get in Touch</a>
     </div>
   </div>
 </section>
@@ -140,21 +140,78 @@ layout: default
     <h3>Spaceship Shooter</h3>
     <p class="project-tech">Unity | C# | Experimental Project</p>
 
-    <div class="project-description">
-      <p>
-        A 20 Second Game Jam 2025 submission on Itch.io. Me and my teammate built a short,
-        narrative-driven game prototype under tight time constraints. The game explores themes
-        of moral choice, responsibility, and timing, forcing players to make moral decisions
-        under extreme time pressure.
-      </p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Engine</span>
+        <span class="meta-value">Unity</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Language</span>
+        <span class="meta-value">C#</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team Size</span>
+        <span class="meta-value"><!-- TODO: fill in --></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">PC</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Released</span>
+        <span class="meta-value"><!-- TODO: fill in --></span>
+      </div>
     </div>
 
     <div class="video-container">
+      <!-- TODO: replace src with the correct Spaceship Shooter video link -->
       <iframe
         src="https://drive.google.com/file/d/1fS8pwrAU7n6dWXs3CG2QwhgNDMGQDg6J/preview"
         allow="autoplay; encrypted-media"
         allowfullscreen>
       </iframe>
+    </div>
+
+    <div class="project-description">
+      <!-- TODO: replace with the actual Spaceship Shooter description -->
+      <p></p>
+    </div>
+
+    <div class="project-details">
+      <details>
+        <summary>Why &amp; How?</summary>
+        <div class="detail-content">
+          <!-- TODO: fill in -->
+        </div>
+      </details>
+
+      <details>
+        <summary>When?</summary>
+        <div class="detail-content">
+          <!-- TODO: fill in -->
+        </div>
+      </details>
+
+      <details>
+        <summary>Who &amp; Where?</summary>
+        <div class="detail-content">
+          <!-- TODO: fill in -->
+        </div>
+      </details>
+
+      <details>
+        <summary>Outcomes</summary>
+        <div class="detail-content">
+          <!-- TODO: fill in -->
+        </div>
+      </details>
+    </div>
+
+    <div class="project-actions">
+      <!-- TODO: update href to the specific Spaceship Shooter Itch.io page -->
+      <a href="{{ site.itch }}" class="btn btn-primary btn-small" target="_blank" rel="noopener">Play on Itch.io</a>
+      <!-- TODO: update href to the specific Spaceship Shooter GitHub repo -->
+      <a href="{{ site.github }}" class="btn btn-outline btn-small" target="_blank" rel="noopener">View Source</a>
     </div>
   </div>
 </section>
@@ -167,9 +224,9 @@ layout: default
     Interested in working together or want to chat about game development? Reach out through any of these channels.
   </p>
   <div class="contact-links">
-    <a href="mailto:ryanfang@foxmail.com" class="contact-link">Email</a>
-    <a href="https://www.linkedin.com/in/ryan-f-aa5016214/" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://ryabf.itch.io/" class="contact-link" target="_blank" rel="noopener">Itch.io</a>
-    <a href="https://github.com/RyanF-DevPage/RyanF-DevPage.github.io" class="contact-link" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:{{ site.email }}" class="contact-link">Email</a>
+    <a href="{{ site.linkedin }}" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="{{ site.itch }}" class="contact-link" target="_blank" rel="noopener">Itch.io</a>
+    <a href="{{ site.github }}" class="contact-link" target="_blank" rel="noopener">GitHub</a>
   </div>
 </section>
