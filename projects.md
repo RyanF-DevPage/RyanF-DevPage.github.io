@@ -1,6 +1,7 @@
 ---
 layout: default
 title: All Projects
+permalink: /projects/
 ---
 
 <section class="projects-hero">
